@@ -1,0 +1,25 @@
+{
+  "name": "ai-playgrounds-video-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "reel": "node src/cli.mjs",
+    "test": "node --test",
+    "build:desk": "tailwindcss -i ./src/desk-tailwind.css -o ./src/desk-utilities.css --content \"./src/{board.mjs,storyboard-browser.js,review-panel.html}\" --minify"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.0.13",
+    "ajv": "8.20.0",
+    "cheerio": "1.1.2",
+    "gsap": "3.13.0",
+    "hyperframes": "0.9.95",
+    "puppeteer-core": "25.19.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

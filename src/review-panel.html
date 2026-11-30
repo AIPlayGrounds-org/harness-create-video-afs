@@ -1,0 +1,35 @@
+<aside id="voice-panel" class="voice-panel" aria-labelledby="voice-title">
+  <h2 id="voice-title">Locución con VoiceStudio</h2>
+  <p id="voice-connection" role="status">Buscando VoiceStudio en esta máquina…</p>
+  <div class="voice-actions">
+    <button id="voice-connect" type="button">Iniciar o reconectar</button>
+    <a href="https://voicestudio.sh/download" target="_blank" rel="noreferrer">Descargar VoiceStudio</a>
+  </div>
+  <details>
+    <summary>Crear un perfil desde una muestra</summary>
+    <div class="voice-fields">
+      <label>Nombre del perfil <input id="voice-name" maxlength="80" autocomplete="off"></label>
+      <label>Muestra de voz <input id="voice-sample" type="file" accept="audio/*,.webm"></label>
+      <button id="voice-record" type="button">Grabar muestra</button>
+      <audio id="voice-recorded" controls hidden aria-label="Escuchar mi muestra"></audio>
+      <label>Transcripción de la muestra, opcional <input id="voice-reference-text" maxlength="1000"></label>
+      <label class="voice-consent"><input id="voice-consent" type="checkbox"> La muestra es mía o tengo permiso para usarla.</label>
+      <button id="voice-profile-create" type="button">Crear perfil local</button>
+    </div>
+  </details>
+  <div class="voice-fields">
+    <label>Escena <select id="voice-scene"><!-- scene-options --></select></label>
+    <p id="voice-copy" class="voice-copy"></p>
+    <label>Perfil de voz <select id="voice-profile"><option value="default">Voz del motor actual</option></select></label>
+    <button id="voice-generate" type="button">Generar toma</button>
+  </div>
+  <p id="voice-result" role="status"></p>
+  <ol id="voice-takes" aria-label="Tomas de voz para comparar"></ol>
+</aside>
+<aside class="review-actions" aria-labelledby="review-actions-title">
+  <h2 id="review-actions-title">Preparar el montaje</h2>
+  <p>Revisa las escenas y las locuciones elegidas antes de aprobar la revisión.</p>
+  <button id="approve-reel" type="button">Aprobar storyboard y preparar montaje</button>
+  <button id="make-variant" type="button">Duplicar como variante</button>
+  <p id="variant-result" role="status"></p>
+</aside>

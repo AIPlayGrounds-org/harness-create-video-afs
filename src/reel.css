@@ -1,0 +1,8 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:720px;height:1280px}
+#reel{position:relative;width:720px;height:1280px;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--type),sans-serif}
+.vh-brand,.vh-headline,.vh-media,.vh-caption{position:absolute;left:64px;width:592px}
+.vh-brand{top:134px;color:var(--accent);font-size:32px;font-weight:700;letter-spacing:.055em}
+.vh-headline{top:251px;font-size:69px;font-weight:800;line-height:1.04;letter-spacing:-.048em;overflow-wrap:anywhere}
+.vh-media{top:555px;height:389px;object-fit:contain;object-position:center;border-radius:26px}
+.vh-caption{top:1002px;font-size:39px;line-height:1.12;font-weight:670;text-align:center;background:var(--fg);color:var(--bg);padding:15px 24px;border-radius:14px;overflow-wrap:anywhere}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "title": "Pulso ordena tus facturas",
+  "brief": {
+    "audience": "Freelancers con varios clientes",
+    "goal": "Mostrar cómo detectar el siguiente cobro pendiente",
+    "platform": "Reels vertical",
+    "cta": "Prueba la demo de Pulso"
+  },
+  "brand": {
+    "name": "Pulso",
+    "style": "Editorial contemporáneo con una interfaz de producto limpia, grano suave y acentos en violeta",
+    "typeface": "system-ui",
+    "background": "#141532",
+    "foreground": "#F8F5FE",
+    "accent": "#D3BCFF"
+  },
+  "format": {"width": 720, "height": 1280, "fps": 30},
+  "music": "assets/cama.wav",
+  "scenes": [
+    {
+      "id": "gancho", "role": "Gancho", "duration": 6,
+      "headline": "¿Qué factura toca cobrar?",
+      "narration": "¿Sabes qué factura toca cobrar hoy, sin abrir cinco pestañas?",
+      "intent": "Abrir con un problema reconocible para un freelancer.",
+      "motion": "Aparición breve del titular con un desplazamiento hacia arriba.",
+      "transition": "Corte directo", "sound": "Acento corto al inicio.",
+      "voice": {"mode": "demo"},
+      "visual": {"kind": "graphic", "label": "Resumen de cobros pendientes"}
+    },
+    {
+      "id": "prueba", "role": "Prueba visual", "duration": 11,
+      "headline": "Tu próximo cobro, a la vista",
+      "narration": "Pulso reúne tus facturas. Ordena los vencimientos y muestra en una sola vista qué cliente necesita un recordatorio.",
+      "intent": "Mostrar el resultado en una interfaz de datos ficticios.",
+      "motion": "Entrada de la gráfica con el titular fijo al centro.",
+      "transition": "Corte directo", "sound": "Cama instrumental discreta.",
+      "voice": {"mode": "demo"},
+      "visual": {"kind": "graphic", "label": "Gráfica de facturas por vencer"}
+    },
+    {
+      "id": "cta", "role": "Llamada a la acción", "duration": 6,
+      "headline": "Prueba la demo de Pulso",
+      "narration": "Prueba la demo de Pulso y organiza tu próximo cobro en minutos.",
+      "intent": "Cerrar con una sola acción.",
+      "motion": "Entrada sutil y cierre en una posición estática.",
+      "transition": "Fin", "sound": "Acento de cierre.",
+      "voice": {"mode": "demo"},
+      "visual": {"kind": "graphic", "label": "Resumen de producto"}
+    }
+  ]
+}

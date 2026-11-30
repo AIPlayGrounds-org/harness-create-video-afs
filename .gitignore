@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+models/
+projects/
+__pycache__/
+*.tmp
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+# El instalador de Taste crea aquí una junction con una ruta absoluta en Windows.
+/.claude/skills/design-taste-frontend
