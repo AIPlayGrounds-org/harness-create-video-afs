@@ -2,22 +2,36 @@
 
 Taller de AI for Software para crear videos desde un guion con Claude Code o Codex. El agente prepara un storyboard web con escenas, tiempos y locución. Al aprobarlo puedes editar la composición en HyperFrames Studio y exportar el MP4 con sus subtítulos. La demo Pulso dura 23 segundos y trae los recursos para probar el flujo en Windows.
 
-## Qué llevar a GitHub
+## Tres rutas de video
 
-Usa esta carpeta como raíz del repositorio. En la raíz deben quedar `package.json`, `package-lock.json`, `README.md`, `CLAUDE.md` y `AGENTS.md`. Incluye `src/`, `test/`, `docs/`, `examples/`, `skills/`, las entradas de agente en `.agents/` y `.claude/`, los demás archivos de configuración y `requirements.txt`. La demo compartida vive en `examples/pulso/`.
+| Ruta | Para qué | Cómo se ejecuta |
+|---|---|---|
+| **Reel** | Reel vertical corto con locución, editable en HyperFrames Studio. Es la ruta base del taller: local y sin APIs de pago. | `npm run reel -- …` (esta guía) |
+| **Tour de producto** | Video de lanzamiento o tour de un producto de software en horizontal, con la interfaz animada como protagonista. | Skill [`video-tour-de-producto`](skills/video-tour-de-producto/WORKFLOW.md) |
+| **Omni** | Rehacer un video de referencia con otra persona, ropa o producto, conservando su cámara y su ritmo. Usa APIs de pago de Google Cloud. | Skill [`video-omni`](skills/video-omni/WORKFLOW.md) |
 
-`projects/` contiene el trabajo local de cada participante, incluidos renders y tomas de voz. Git lo excluye junto con `models/`, `.venv/` y `node_modules/`. Para distribuir material de un reel concreto, selecciona los archivos destinados al taller y colócalos en `examples/`.
+No hace falta elegir de antemano: `/reel-director` pregunta qué necesitas y deriva a la ruta que corresponde. Comparación completa en [skills/README.md](skills/README.md).
 
-La copia de Taste vive en `.agents/skills/design-taste-frontend/`. En Windows el acceso creado por el instalador en `.claude/skills/design-taste-frontend` apunta al disco de cada persona. Si quieres ese acceso de diseño en Claude después de clonar, ejecuta `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code`. La skill de video `reel-director` ya viene con el repositorio para ambos agentes.
+## Mapa del repositorio
+
+| Necesitas… | Mira |
+|---|---|
+| Cómo está construido (etapas, módulos, archivos de un proyecto) | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Los campos de `storyboard.json` | [docs/storyboard.md](docs/storyboard.md) |
+| El vocabulario del taller | [GLOSSARY.md](GLOSSARY.md) |
+| Por qué se decidió cada cosa | [docs/adr/](docs/adr/README.md) |
+| Cambiar el código o mantener el repo | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ## Preparación
 
-Usa Node.js 22.19 o posterior, Chrome o Chromium, y FFmpeg con FFprobe en el PATH. Instala las dependencias desde esta carpeta.
+Usa Node.js 22.19 o posterior (la versión exacta está en `.nvmrc`), Chrome o Chromium, y FFmpeg con FFprobe en el PATH. Instala las dependencias desde esta carpeta.
 
 ```sh
 npm ci
 npm run reel -- doctor
 ```
+
+`doctor` avisa si tu Node es anterior al requerido. Los ejemplos usan `npm`. En PowerShell, si la política de ejecución bloquea `npm.ps1`, escribe `npm.cmd` en su lugar: el agente lo hace así en Windows.
 
 Si el navegador vive en otra ruta, define `REEL_CHROME` con la ruta al ejecutable. Chrome necesita poder iniciar un proceso local y crear un perfil temporal para la comprobación visual y el render.
 
@@ -53,11 +67,11 @@ También puedes abrir la dirección que imprime `npm run reel -- review projects
 
 La skill del agente ejecuta `npm.cmd run reel -- review-start projects/pulso` para levantarte una URL local automáticamente. Desde esa vista puedes elegir locuciones y pulsar **Aprobar storyboard y preparar montaje**. El harness prepara el HTML e inicia HyperFrames Studio.
 
-## Iniciar un reel con un agente
+## Iniciar un video con un agente
 
-Abre esta carpeta como proyecto. En Claude Code usa `/reel-director`. En Codex menciona `$reel-director`. También puedes pedir «usa la skill reel-director para crear un reel en modo rápido» o elegir el modo dirigido para revisar las decisiones en varias rondas.
+Abre esta carpeta como proyecto. En Claude Code usa `/reel-director`. En Codex menciona `$reel-director`. El agente primero confirma la ruta (reel, tour de producto u Omni) y luego sigue el flujo de esa ruta. También puedes pedir «usa la skill reel-director para crear un reel en modo rápido» o elegir el modo dirigido para revisar las decisiones en varias rondas.
 
-Para personalizar la demo a mano, edita `storyboard.json`. Ejecuta `storyboard` y vuelve a aprobar si cambian la marca, el guion, el orden o los tiempos del plan. El HTML conserva los cambios visuales hechos durante la edición. Si un cambio del storyboard modifica el mismo campo, aplica el nuevo valor aprobado.
+Para personalizar la demo a mano, edita `storyboard.json` (campos explicados en [docs/storyboard.md](docs/storyboard.md)). Ejecuta `storyboard` y vuelve a aprobar si cambian la marca, el guion, el orden o los tiempos del plan. El HTML conserva los cambios visuales hechos durante la edición. Si un cambio del storyboard modifica el mismo campo, aplica el nuevo valor aprobado.
 
 El storyboard toma su paleta y la tipografía de los titulares de `brand`. Cada escena puede usar `visual.framing: "media-first"` para mostrar el medio antes del titular o conservar el encuadre habitual. En gráficos generados, `visual.treatment: "typographic"` compone el texto de `visual.label` con la marca. `"chart"` muestra datos ilustrativos. Usa una fuente instalada en Windows para previsualizarla fielmente.
 
@@ -94,4 +108,4 @@ El panel de locución de la vista local permite grabar o subir una muestra, guar
 
 Copia un MP4 a `assets/` y declara `brief.reference` con `path`, `start`, `end`, `traits` y `rights`. `npm run reel -- reference <proyecto>` añade al storyboard una muestra de 12 fotogramas del tramo. [reanimate](https://github.com/NiazMorshed2007/reanimate) amplía el análisis de movimiento cuando está disponible. Su repositorio documenta Windows como plataforma sin probar.
 
-Para componer un plano propio, configura `visual.kind` como `video` e indica su ruta local en `visual.path`. Puedes usar un plano creado en una sesión externa de ComfyUI con [Open Higgsfield Skills](https://github.com/mojomast/open-higgsfield-skills) y describir su procedencia. El recorrido base funciona en CPU con los recursos de Pulso.
+Para componer un plano propio, configura `visual.kind` como `video` e indica su ruta local en `visual.path`. Puedes usar una toma final de la [ruta Omni](skills/video-omni/WORKFLOW.md), un recorte del [tour de producto](skills/video-tour-de-producto/WORKFLOW.md) o un plano creado en una sesión externa de ComfyUI con [Open Higgsfield Skills](https://github.com/mojomast/open-higgsfield-skills) y describir su procedencia. El recorrido base funciona en CPU con los recursos de Pulso.
