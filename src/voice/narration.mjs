@@ -1,10 +1,11 @@
+// Node · Narración por escena: demo, Kokoro, WAV importado o VoiceStudio; duración y subtítulos SRT.
 import { copyFile, mkdir, mkdtemp, readFile, rename, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { digest, exists, file, home, localFile, plan, readJson, saveJson, writeAtomic } from './project.mjs';
-import { probe, run } from './process.mjs';
-import { requestSpeech } from './voice-provider.mjs';
+import { digest, exists, file, home, localFile, plan, readJson, saveJson, writeAtomic } from '../core/project.mjs';
+import { probe, run } from '../core/process.mjs';
+import { requestSpeech } from './voicestudio.mjs';
 
 function parseStamp(value) {
   const [h, m, s, ms] = value.split(/[:,.]/).map(Number);
@@ -54,7 +55,7 @@ export async function kokoro(text, speaker, output) {
     if (!(await exists(join(models, name)))) throw new Error('Falta ' + name + '. Usa las instrucciones de voz del README.');
   }
   if (!process.env.REEL_PYTHON && !(await exists(python))) throw new Error('Falta el entorno de Kokoro. Consulta el README.');
-  return JSON.parse(await run(python, [join(home, 'src', 'kokoro.py')], {
+  return JSON.parse(await run(python, [join(home, 'src/voice/kokoro.py')], {
     input: JSON.stringify({ models, text, speaker, output }),
   }));
 }

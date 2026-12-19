@@ -1,3 +1,4 @@
+/* Composición · Se copia junto a index.html: encuadres (headline-first, media-first, full-bleed). */
 .vh-media[data-vh-framing=media-first]{top:221px}
 .vh-headline[data-vh-framing=media-first]{top:654px}
 

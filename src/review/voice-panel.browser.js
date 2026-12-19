@@ -1,3 +1,4 @@
+// Navegador · Interfaz del panel de locución (grabar, subir, generar y elegir tomas).
 {
   const byId = id => document.getElementById(id);
   const field = name => byId('voice-' + name);

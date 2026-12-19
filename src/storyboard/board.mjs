@@ -1,8 +1,9 @@
+// Node · Etapa 1 (Storyboard): genera storyboard.html desde storyboard.json y registra la aprobación de una revisión.
 import { readFile } from 'node:fs/promises';
-import { digest, escapeHtml as e, exists, file, localFile, plan, readJson, saveJson, timeline, urlPath, writeAtomic } from './project.mjs';
+import { digest, escapeHtml as e, exists, file, localFile, plan, readJson, saveJson, timeline, urlPath, writeAtomic } from '../core/project.mjs';
 import { draftGraphics } from './visuals.mjs';
-import { run } from './process.mjs';
-import { reviewPalette } from './palette.mjs';
+import { run } from '../core/process.mjs';
+import { reviewPalette } from '../core/palette.mjs';
 
 const stamp = seconds => String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + (seconds % 60).toFixed(1).padStart(4, '0');
 const field = (label, value) => '<dt>' + e(label) + '</dt><dd>' + e(value) + '</dd>';
@@ -92,8 +93,8 @@ export async function writeBoard(project) {
   }
   const assumptions = board.brief.assumptions?.length
     ? '<aside><h2>Supuestos del brief</h2><ul>' + board.brief.assumptions.map(a => '<li>' + e(a) + '</li>').join('') + '</ul></aside>' : '';
-  const css = (await Promise.all(['storyboard.css','desk-utilities.css','editing-desk.css'].map(name => readFile(new URL(name, import.meta.url), 'utf8')))).join('\n');
-  const script = await readFile(new URL('./storyboard-browser.js', import.meta.url), 'utf8');
+  const css = (await Promise.all(['storyboard.css','desk-utilities.generated.css','editing-desk.css'].map(name => readFile(new URL(name, import.meta.url), 'utf8')))).join('\n');
+  const script = await readFile(new URL('./storyboard.browser.js', import.meta.url), 'utf8');
   const theme = Object.entries(reviewPalette(board.brand)).map(([name, value]) => name + ':' + value).join(';');
   const previewReceipt = file(project, 'review/motion-preview.json');
   const hasCut = await exists(previewReceipt) && (await readJson(previewReceipt)).revision === revision &&

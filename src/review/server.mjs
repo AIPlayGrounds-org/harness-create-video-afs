@@ -1,15 +1,16 @@
+// Node · Etapa 2 (Revisión): servidor local que muestra el storyboard, recibe la aprobación, produce y crea variantes.
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { extname } from 'node:path';
-import { approved, digest, escapeHtml, exists, file, localFile, plan, readJson, saveJson } from './project.mjs';
-import { variant } from './variant.mjs';
-import { approveBoard, writeBoard } from './board.mjs';
-import { produce } from './composition.mjs';
-import { reviewVoice } from './review-voice.mjs';
-import { startVoiceStudio } from './voice-provider.mjs';
-import { startStudio } from './studio-start.mjs';
+import { approved, digest, escapeHtml, exists, file, localFile, plan, readJson, saveJson } from '../core/project.mjs';
+import { variant } from '../composition/variant.mjs';
+import { approveBoard, writeBoard } from '../storyboard/board.mjs';
+import { produce } from '../composition/produce.mjs';
+import { reviewVoice } from './voice-panel.mjs';
+import { startVoiceStudio } from '../voice/voicestudio.mjs';
+import { startStudio } from '../composition/studio.mjs';
 
 async function body(request) {
   const pieces = [];
@@ -37,8 +38,8 @@ export async function serveReview(project, port) {
   const token = randomUUID();
   const id = process.env.REEL_REVIEW_ID || randomUUID();
   const voiceApi = reviewVoice(project);
-  const voiceHtml = await readFile(new URL('./review-panel.html', import.meta.url), 'utf8');
-  const script = await readFile(new URL('./review-browser.js', import.meta.url), 'utf8');
+  const voiceHtml = await readFile(new URL('./voice-panel.html', import.meta.url), 'utf8');
+  const script = await readFile(new URL('./voice-panel.browser.js', import.meta.url), 'utf8');
   let producing = false;
   const server = createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store');

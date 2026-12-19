@@ -1,5 +1,6 @@
-import { approved, digest, file, readJson } from './project.mjs';
-import { hyperframes } from './process.mjs';
+// Node · Abre HyperFrames Studio sobre la composición aprobada (`studio-start`).
+import { approved, digest, file, readJson } from '../core/project.mjs';
+import { hyperframes } from '../core/process.mjs';
 
 export async function startStudio(project) {
   const storyboard = await approved(project);

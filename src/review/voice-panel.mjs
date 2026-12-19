@@ -1,9 +1,10 @@
+// Node · API del panel de locución: muestras, perfiles y tomas de VoiceStudio por escena.
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile, unlink } from 'node:fs/promises';
-import { digest, file, plan, saveJson, writeAtomic } from './project.mjs';
-import { availableVoiceStudio, createVoiceProfile, startVoiceStudio, voiceProfiles } from './voice-provider.mjs';
-import { importVoice, synthesizeVoiceStudio, voiceDuration } from './voice.mjs';
-import { writeBoard } from './board.mjs';
+import { digest, file, plan, saveJson, writeAtomic } from '../core/project.mjs';
+import { availableVoiceStudio, createVoiceProfile, startVoiceStudio, voiceProfiles } from '../voice/voicestudio.mjs';
+import { importVoice, synthesizeVoiceStudio, voiceDuration } from '../voice/narration.mjs';
+import { writeBoard } from '../storyboard/board.mjs';
 
 export function reviewVoice(project) {
   const takes = new Map();

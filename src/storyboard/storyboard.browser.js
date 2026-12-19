@@ -1,3 +1,4 @@
+// Navegador · Se incrusta en storyboard.html: pestañas de escenas y previsualización.
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function select(tab) {
   for (const item of tabs) {

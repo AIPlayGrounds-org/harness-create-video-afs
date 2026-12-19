@@ -1,10 +1,11 @@
+// Node · Cliente de la API local de VoiceStudio (puerto 3900) y arranque de la aplicación.
 import { spawn } from 'node:child_process';
 import { request } from 'node:http';
 import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { exists } from './project.mjs';
-import { run } from './process.mjs';
+import { exists } from '../core/project.mjs';
+import { run } from '../core/process.mjs';
 
 const base = 'http://127.0.0.1:3900';
 export async function requestSpeech(payload) {

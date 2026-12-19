@@ -1,3 +1,4 @@
+/* Navegador · Estilos de storyboard.html. */
 :root{font-family:"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}body{background:var(--base);color:var(--ink);margin:0}
 main{max-width:1216px;margin:auto;padding:48px 42px 24px}

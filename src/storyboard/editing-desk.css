@@ -1,3 +1,4 @@
+/* Navegador · Estilos de la mesa de revisión dentro de storyboard.html. */
 /* Review workspace. Film colours are limited to the monitor and brand samples. */
 body { background:#f5f4f1; color:#232431; font-family:"Segoe UI Variable Text","Segoe UI",sans-serif; color-scheme:light }
 main { --base:#f5f4f1; --ink:#232431; --surface:#fff; --muted:#585c69; --line:#cecdd2; --accent-label:#4249aa; --accent:#4249aa; --accent-ink:#fff; max-width:1700px; padding:0 clamp(16px,3.1vw,58px) 36px }

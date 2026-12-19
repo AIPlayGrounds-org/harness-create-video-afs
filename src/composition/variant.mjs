@@ -1,6 +1,7 @@
+// Node · Duplica un proyecto para crear una variante sin tocar el original.
 import { cp, mkdir, readdir } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, sep } from 'node:path';
-import { exists } from './project.mjs';
+import { exists } from '../core/project.mjs';
 
 export async function variant(project, target) {
   const name = relative(project, target);

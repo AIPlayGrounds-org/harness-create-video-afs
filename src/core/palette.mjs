@@ -1,3 +1,4 @@
+// Node · Calcula contraste y colores legibles a partir de la paleta de `brand`.
 const rgb = color => color.slice(1).match(/../g).map(part => parseInt(part, 16));
 const luminance = color => rgb(color).reduce((sum, value, i) => {
   const n = value / 255;

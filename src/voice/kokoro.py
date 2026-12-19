@@ -1,3 +1,4 @@
+# Python · Sintetiza la narración con Kokoro ONNX. Lo llama narration.mjs con el Python de .venv.
 """Synthesize a Spanish narration and emit draft caption timings."""
 import json
 import re

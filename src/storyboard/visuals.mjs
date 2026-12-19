@@ -1,7 +1,8 @@
+// Node · Dibuja con @napi-rs/canvas los recursos generados (gráficas, tratamientos tipográficos, portadas).
 import { createCanvas } from '@napi-rs/canvas';
 import { mkdir } from 'node:fs/promises';
-import { file, writeAtomic } from './project.mjs';
-import { readable } from './palette.mjs';
+import { file, writeAtomic } from '../core/project.mjs';
+import { readable } from '../core/palette.mjs';
 
 export function graphic(brand, index, visual = {}) {
   const canvas = createCanvas(592, 390);

@@ -1,10 +1,11 @@
+// Node · Etapa 4 (Verificación): revisa geometría, zona segura, tiempos y recursos con Chrome; escribe qa.json.
 import { access, glob, readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { load } from 'cheerio';
 import puppeteer from 'puppeteer-core';
-import { approved, digest, file, localFile, readJson, saveJson, timeline } from './project.mjs';
+import { approved, digest, file, localFile, readJson, saveJson, timeline } from '../core/project.mjs';
 
 export async function browserPath() {
   const candidates = [

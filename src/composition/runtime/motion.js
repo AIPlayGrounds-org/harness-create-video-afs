@@ -1,3 +1,4 @@
+// Composición · Se copia junto a index.html: línea de tiempo GSAP de titulares y medios.
 const reelTimeline = gsap.timeline({ paused: true });
 document.querySelectorAll('.vh-headline, .vh-media:not([data-vh-framing=full-bleed])').forEach(layer => {
   const start = Number(layer.dataset.start);

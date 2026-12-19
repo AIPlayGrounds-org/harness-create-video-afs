@@ -1,9 +1,11 @@
+// Node · Etapa 3 (Composición): crea o actualiza index.html de HyperFrames desde la revisión aprobada,
+// conservando los cambios hechos en Studio.
 import { load } from 'cheerio';
 import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { approved, digest, escapeHtml as e, exists, file, home, localFile, readJson, saveJson, timeline, urlPath, writeAtomic } from './project.mjs';
-import { graphic } from './visuals.mjs';
-import { sceneVoice } from './voice.mjs';
+import { approved, digest, escapeHtml as e, exists, file, home, localFile, readJson, saveJson, timeline, urlPath, writeAtomic } from '../core/project.mjs';
+import { graphic } from '../storyboard/visuals.mjs';
+import { sceneVoice } from '../voice/narration.mjs';
 
 const seconds = value => Number(value.toFixed(6));
 const layer = (id, at, span, track) => ' id="' + id + '" data-hf-id="' + id + '" data-start="' +
@@ -131,9 +133,9 @@ export async function produce(project) {
   }
   const staticAssets = {
     'gsap.min.js': join(home, 'node_modules/gsap/dist/gsap.min.js'),
-    'reel.css': join(home, 'src/reel.css'),
-    'framing.css': join(home, 'src/framing.css'),
-    'motion.js': join(home, 'src/reel-motion.js'),
+    'reel.css': join(home, 'src/composition/runtime/reel.css'),
+    'framing.css': join(home, 'src/composition/runtime/framing.css'),
+    'motion.js': join(home, 'src/composition/runtime/motion.js'),
   };
   if (effects) staticAssets['acento.wav'] = join(home, 'examples/pulso/audio/acento.wav');
   for (const [name, source] of Object.entries(staticAssets)) {

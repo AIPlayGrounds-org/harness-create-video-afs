@@ -1,3 +1,4 @@
+/* Composición · Se copia junto a index.html: estilos base del reel. */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;width:720px;height:1280px}
 #reel{position:relative;width:720px;height:1280px;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--type),sans-serif}

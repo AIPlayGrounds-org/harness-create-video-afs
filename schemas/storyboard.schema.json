@@ -1,0 +1,317 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/AIPlayGrounds-org/harness-create-video-afs/schemas/storyboard.schema.json",
+  "title": "Storyboard de un reel",
+  "description": "Contrato de storyboard.json. Ver docs/storyboard.md para el significado de cada campo.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "brief": {
+      "type": "object",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "cta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          }
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800
+            },
+            "start": {
+              "type": "number",
+              "minimum": 0
+            },
+            "end": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "traits": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800
+            },
+            "rights": {
+              "enum": [
+                "propio",
+                "autorizado",
+                "inspiracion"
+              ]
+            },
+            "sheet": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end",
+            "traits",
+            "rights"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "audience",
+        "goal",
+        "platform",
+        "cta"
+      ],
+      "additionalProperties": false
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "style": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "typeface": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9 ,_-]{1,60}$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        }
+      },
+      "required": [
+        "name",
+        "style",
+        "typeface",
+        "background",
+        "foreground",
+        "accent"
+      ],
+      "additionalProperties": false
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "const": 720
+        },
+        "height": {
+          "const": 1280
+        },
+        "fps": {
+          "const": 30
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "fps"
+      ],
+      "additionalProperties": false
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,35}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "narration": {
+            "type": "string",
+            "maxLength": 350
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "motion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "transition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "sound": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "visual": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "graphic",
+                  "image",
+                  "video"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 800
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 800
+              },
+              "treatment": {
+                "enum": [
+                  "chart",
+                  "typographic"
+                ]
+              },
+              "framing": {
+                "enum": [
+                  "headline-first",
+                  "media-first",
+                  "full-bleed"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "voice": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "enum": [
+                  "demo",
+                  "kokoro",
+                  "wav",
+                  "none"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 800
+              },
+              "transcript": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 800
+              },
+              "speaker": {
+                "type": "string",
+                "pattern": "^e[fm]_[a-z]+$"
+              },
+              "captions": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 800
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "duration",
+          "headline",
+          "narration",
+          "intent",
+          "motion",
+          "transition",
+          "sound",
+          "visual",
+          "voice"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "music": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "brief",
+    "brand",
+    "format",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

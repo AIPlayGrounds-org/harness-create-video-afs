@@ -1,33 +1,50 @@
+// Node · Punto de entrada de `npm run reel`: interpreta el comando y llama a la etapa que corresponde.
 import { cp, mkdir, rename } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { approveBoard, writeBoard } from './board.mjs';
-import { produce } from './composition.mjs';
-import { approved, digest, exists, file, home, localFile, plan, readJson, saveJson, writeAtomic } from './project.mjs';
-import { hyperframes, probe, run } from './process.mjs';
-import { browserPath, check, renderBrowserPath } from './qa.mjs';
-import { importVoice, voiceStudio, writeSrt } from './voice.mjs';
-import { serveReview } from './review.mjs';
-import { variant } from './variant.mjs';
-import { startReview } from './review-start.mjs';
-import { startStudio } from './studio-start.mjs';
+import { approveBoard, writeBoard } from './storyboard/board.mjs';
+import { produce } from './composition/produce.mjs';
+import { approved, digest, exists, file, home, localFile, plan, readJson, saveJson, writeAtomic } from './core/project.mjs';
+import { hyperframes, probe, run } from './core/process.mjs';
+import { browserPath, check, renderBrowserPath } from './composition/qa.mjs';
+import { importVoice, voiceStudio, writeSrt } from './voice/narration.mjs';
+import { serveReview } from './review/server.mjs';
+import { variant } from './composition/variant.mjs';
+import { startReview } from './review/start.mjs';
+import { startStudio } from './composition/studio.mjs';
 
 const usage = `Uso: npm run reel -- <comando> <proyecto> [argumento]
-  init                            Crea un proyecto de práctica desde Pulso
-  storyboard                      Crea la vista HTML de revisión
-  review [puerto]                 Sirve el storyboard local con el botón de variantes
-  review-start                    Abre un puerto local disponible en segundo plano y devuelve la URL
-  approve <revisión>              Registra aprobación explícita de una revisión
-  produce                         Crea o actualiza la composición de la revisión aprobada
-  voice-import <escena> <WAV> [SRT]  Importa una locución y actualiza el storyboard
+
+1. Preparar
+  init                                 Crea un proyecto de práctica desde Pulso
+  reference                            Extrae fotogramas del tramo declarado en el brief
+2. Storyboard y revisión
+  storyboard                           Crea la vista HTML de revisión
+  review-start                         Levanta la revisión en segundo plano y devuelve la URL
+  review [puerto]                      Sirve la revisión en primer plano
+  approve <revisión>                   Registra la aprobación explícita de una revisión
+3. Composición
+  produce                              Crea o actualiza la composición de la revisión aprobada
+  studio-start                         Levanta HyperFrames Studio en segundo plano y devuelve la URL
+  studio [puerto]                      Abre HyperFrames Studio en primer plano
+  variant <nuevo-proyecto>             Duplica el proyecto y conserva el original
+4. Verificación y exportación
+  check                                Verifica geometría, tiempos y recursos
+  render                               Exporta MP4 y SRT en renders/
+Voz
+  voice-import <escena> <WAV> [SRT]    Importa una locución y actualiza el storyboard
   voice-voicestudio <escena> [perfil]  Genera e importa voz desde VoiceStudio local
-  studio [puerto]                 Abre el editor local de HyperFrames
-  studio-start                    Levanta el editor en segundo plano y devuelve la URL
-  check                           Verifica geometría, tiempos y recursos
-  render                          Exporta MP4 y SRT en renders/
-  variant <nuevo-proyecto>         Duplica el proyecto y conserva el original
-  reference                       Extrae fotogramas del tramo declarado en el brief
-  doctor                          Verifica FFmpeg, FFprobe, Chrome e HyperFrames`;
+Utilidades
+  doctor                               Verifica Node, FFmpeg, FFprobe, Chrome e HyperFrames
+
+Este CLI cubre la ruta «reel». Las rutas «tour de producto» y «Omni» se ejecutan con sus skills:
+ver skills/README.md.`;
+
+const atLeast = (version, minimum) => {
+  const [a, b] = [version, minimum].map(v => v.replace(/^[^\d]*/, '').split('.').map(Number));
+  for (let i = 0; i < 3; i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  return true;
+};
 
 async function fresh(path) {
   if (await exists(path)) throw new Error('La carpeta de destino ya existe: ' + path);
@@ -98,8 +115,13 @@ async function main() {
   const [command, path, arg, source, captions] = process.argv.slice(2);
   if (!command || command === '--help') return console.log(usage);
   if (command === 'doctor') {
+    const required = (await readJson(resolve(home, 'package.json'))).engines.node.replace(/^>=\s*/, '');
+    const nodeOk = atLeast(process.version, required);
+    if (!nodeOk) console.warn(`Aviso: Node ${process.version} es anterior a la versión requerida ${required}. Actualízalo (ver .nvmrc).`);
     console.log(JSON.stringify({
       node: process.version,
+      nodeRequired: '>=' + required,
+      nodeOk,
       chrome: await browserPath(),
       chromeRender: await renderBrowserPath(),
       ffmpeg: (await run('ffmpeg',['-version'])).split('\n')[0],

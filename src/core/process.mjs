@@ -1,3 +1,4 @@
+// Node · Ejecuta procesos externos (FFmpeg, FFprobe, HyperFrames) y devuelve su salida.
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';

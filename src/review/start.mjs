@@ -1,10 +1,11 @@
+// Node · Levanta o reutiliza el servidor de revisión en segundo plano y devuelve su URL (`review-start`).
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { closeSync, openSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { file, readJson } from './project.mjs';
-import { writeBoard } from './board.mjs';
+import { file, readJson } from '../core/project.mjs';
+import { writeBoard } from '../storyboard/board.mjs';
 
 async function running(project, id) {
   try {
