@@ -1,4 +1,23 @@
-# Dirección de un reel
+# Dirección de un video
+
+## 0. Elige la ruta
+
+Este flujo es la puerta de entrada del harness. Antes de la entrevista, decide con la persona qué tipo de video necesita. Si el pedido ya lo deja claro, declara la ruta elegida y sigue.
+
+| Si pide… | Ruta | Sigue en |
+|---|---|---|
+| Un reel vertical corto (redes, demo de software, variante de gancho) con locución y edición en Studio | **Reel** | Este flujo, desde el paso 1 |
+| Un video de lanzamiento, product tour o explainer de SaaS en horizontal, con la interfaz animada como protagonista | **Tour de producto** | [`skills/video-tour-de-producto/WORKFLOW.md`](../video-tour-de-producto/WORKFLOW.md) |
+| «Este video/comercial, pero con mi persona o mi producto»: rehacer un video de referencia conservando su cámara y su ritmo | **Omni** | [`skills/video-omni/WORKFLOW.md`](../video-omni/WORKFLOW.md) |
+
+Ten en cuenta al decidir:
+
+- **Reel** es la ruta base del taller: local, sin APIs de pago.
+- **Tour de producto** también es local, pero se programa cuadro a cuadro y pide los tokens de diseño del producto.
+- **Omni** usa APIs de pago de Google Cloud y exige derechos sobre la referencia y el consentimiento de las personas. Confirma el costo antes de empezar.
+- Las rutas se combinan. Una toma de Omni puede entrar a un reel como plano (`visual.kind: "video"`). Un recorte del tour también puede entrar a un reel como medio de una escena.
+
+Comparación completa en [`skills/README.md`](../README.md).
 
 ## 1. Entrevista creativa
 
