@@ -47,7 +47,7 @@ Versión concreta de un **storyboard**, identificada por el hash de `storyboard.
 Conformidad explícita de la persona con una **revisión**. Se guarda en `approval.json` y es requisito para producir la **composición**.
 
 **Vista de revisión**
-Página local que levanta `review-start` para revisar el **storyboard**, escuchar la **narración** y aprobar. Incluye la mesa de revisión (las tarjetas de cada **escena**) y el **panel de locución**.
+Página local que levanta `review-start` para revisar el **storyboard**, escuchar la **narración** y aprobar. Incluye la mesa de revisión (las tarjetas de cada **escena**; en el código, `desk`) y el **panel de locución**.
 
 **Panel de locución**
 Parte de la **vista de revisión** que graba o sube una muestra de voz, genera tomas con VoiceStudio por **escena** y aplica la elegida.
