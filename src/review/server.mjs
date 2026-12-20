@@ -1,12 +1,13 @@
-// Node · Etapa 2 (Revisión): servidor local que muestra el storyboard, recibe la aprobación, produce y crea variantes.
+// Node · Etapa 2 (Storyboard y revisión): servidor local que muestra el storyboard, recibe la aprobación, produce y crea variantes.
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { extname } from 'node:path';
-import { approved, digest, escapeHtml, exists, file, localFile, plan, readJson, saveJson } from '../core/project.mjs';
+import { approved, digest, escapeHtml, exists, file, localFile, readStoryboard, readJson, saveJson } from '../core/project.mjs';
 import { variant } from '../composition/variant.mjs';
-import { approveBoard, writeBoard } from '../storyboard/board.mjs';
+import { approveRevision } from '../storyboard/approval.mjs';
+import { writeStoryboard } from '../storyboard/page.mjs';
 import { produce } from '../composition/produce.mjs';
 import { reviewVoice } from './voice-panel.mjs';
 import { startVoiceStudio } from '../voice/voicestudio.mjs';
@@ -33,7 +34,7 @@ const types = {
 };
 
 export async function serveReview(project, port) {
-  await writeBoard(project);
+  await writeStoryboard(project);
   let origin;
   const token = randomUUID();
   const id = process.env.REEL_REVIEW_ID || randomUUID();
@@ -67,7 +68,7 @@ export async function serveReview(project, port) {
           if (producing) throw new Error('Ya se está preparando el montaje.');
           producing = true;
           try {
-            await approveBoard(project, revision);
+            await approveRevision(project, revision);
             const composition = await produce(project);
             try {
               json(response, 200, { composition, studio: await startStudio(project) });
@@ -90,7 +91,7 @@ export async function serveReview(project, port) {
       if (request.method !== 'GET') { response.writeHead(405).end(); return; }
       if (path === '/') {
         const html = await readFile(file(project, 'storyboard.html'), 'utf8');
-        const storyboard = await plan(project);
+        const storyboard = await readStoryboard(project);
         const revision = (await readJson(file(project, '.harness/review.json'))).revision;
         const scenes = storyboard.scenes.filter(scene => scene.narration.trim());
         const choices = scenes.map(scene => '<option value="' + escapeHtml(scene.id) + '">' + escapeHtml(scene.role) + '</option>').join('');

@@ -36,8 +36,10 @@ flowchart LR
   Q -->|render| M[renders/reel.mp4<br/>+ reel.srt]
 ```
 
-1. **Storyboard.** El agente escribe `storyboard.json` siguiendo [el contrato](docs/storyboard.md). `storyboard` lo valida y genera `storyboard.html`, con los recursos dibujados en Canvas.
-2. **Revisión y aprobación.** `review-start` levanta un servidor local con el storyboard y el panel de locución. La aprobación guarda el hash del storyboard ([ADR-0004](docs/adr/0004-storyboard-aprobado-antes-de-producir.md)).
+Son las mismas cuatro etapas que agrupa `npm run reel -- --help` y que nombra la cabecera de cada módulo.
+
+1. **Preparar.** `init` crea un proyecto de práctica desde Pulso. `reference` extrae una hoja de fotogramas si hay video de referencia.
+2. **Storyboard y revisión.** El agente escribe `storyboard.json` siguiendo [el contrato](docs/storyboard.md). `storyboard` lo valida y genera `storyboard.html`, con los recursos dibujados en Canvas. `review-start` levanta un servidor local con el storyboard y el panel de locución. La aprobación guarda el hash del storyboard ([ADR-0004](docs/adr/0004-storyboard-aprobado-antes-de-producir.md)).
 3. **Composición.** `produce` crea o actualiza `index.html` y copia a `assets/` los archivos del runtime (CSS, GSAP, `motion.js`). Desde ahí, la composición es la fuente del montaje y los cambios hechos en Studio se conservan ([ADR-0003](docs/adr/0003-html-como-fuente-de-la-composicion.md)).
 4. **Verificación y exportación.** `check` abre la composición en Chrome y mide la zona segura, los tiempos y los recursos. `render` exporta con HyperFrames.
 
@@ -47,13 +49,15 @@ Cada archivo empieza con una línea que dice qué hace y dónde corre: **Node** 
 
 | Carpeta | Etapa | Archivos |
 |---|---|---|
-| `src/cli.mjs` | Todas | Punto de entrada de `npm run reel`: lee el comando y llama al módulo de la etapa. |
-| `src/core/` | Compartido | `project.mjs` (rutas, escritura atómica, validación, aprobación), `process.mjs` (FFmpeg, HyperFrames), `palette.mjs` (contraste). |
-| `src/storyboard/` | 1 | `board.mjs` (genera `storyboard.html` y aprueba), `visuals.mjs` (recursos en Canvas), `storyboard.browser.js` y CSS de la vista. `desk-utilities.generated.css` sale de `npm run build:desk`: no lo edites a mano. |
+| `src/cli.mjs` | Todas | Punto de entrada de `npm run reel`: una tabla de comandos que valida los argumentos y llama al módulo de cada etapa. No contiene lógica propia. |
+| `src/core/` | Compartido | `project.mjs` (rutas, escritura atómica, `readStoryboard` con validación, `approved`), `process.mjs` (FFmpeg, HyperFrames), `palette.mjs` (contraste), `doctor.mjs` (comprobación del entorno). |
+| `src/prepare/` | 1 | `init.mjs` (proyecto de práctica desde Pulso), `reference.mjs` (hoja de fotogramas del video de referencia). |
+| `src/storyboard/` | 2 | `page.mjs` (`writeStoryboard`: genera `storyboard.html`), `approval.mjs` (`approveRevision`), `visuals.mjs` (recursos en Canvas), `storyboard.browser.js` y CSS de la vista. `desk.*` son los estilos de la mesa de revisión; `desk.generated.css` sale de `npm run build:desk`: no lo edites a mano. |
 | `src/review/` | 2 | `server.mjs` (servidor local), `start.mjs` (lo levanta en segundo plano), `voice-panel.*` (panel de locución: API, marcado y script de navegador). |
-| `src/composition/` | 3–4 | `produce.mjs` (crea `index.html`), `qa.mjs` (`check`), `studio.mjs`, `variant.mjs`. `runtime/` se copia dentro de cada reel. |
+| `src/composition/` | 3–4 | `produce.mjs` (crea `index.html`), `studio.mjs` (abre Studio), `variant.mjs`, `qa.mjs` (mediciones en Chrome) y `render.mjs` (`check` y `render`). `runtime/` se copia dentro de cada reel. |
 | `src/voice/` | Transversal | `narration.mjs` (demo, Kokoro, WAV, VoiceStudio y SRT), `voicestudio.mjs` (cliente de VoiceStudio), `kokoro.py` (síntesis local). |
-| `schemas/` | 1 | `storyboard.schema.json`: el contrato formal de `storyboard.json`. |
+| `schemas/` | 2 | `storyboard.schema.json`: el contrato formal de `storyboard.json`. |
+| `test/` | Todas | Una prueba por etapa (`core`, `storyboard`, `composition`, `voice`, `cli`). Cada prueba describe en su nombre el comportamiento que garantiza; leerlas es una forma rápida de entender qué promete cada módulo. |
 
 ## Qué hay en un proyecto de reel
 

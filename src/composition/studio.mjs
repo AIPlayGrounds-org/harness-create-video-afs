@@ -1,6 +1,14 @@
-// Node · Abre HyperFrames Studio sobre la composición aprobada (`studio-start`).
+// Node · Abre HyperFrames Studio sobre la composición aprobada: en segundo plano (`studio-start`) o en primer plano (`studio`).
 import { approved, digest, file, readJson } from '../core/project.mjs';
 import { hyperframes } from '../core/process.mjs';
+
+export async function openStudio(project, port) {
+  const board = await approved(project);
+  const current = await readJson(file(project, '.harness/production.json'));
+  if (current.revision !== digest(board)) throw new Error('Ejecuta produce para abrir la revisión aprobada.');
+  process.env.HYPERFRAMES_TELEMETRY_DISABLED = '1';
+  await hyperframes(['preview', project, '--foreground', '--port', port], { cwd: project, interactive: true });
+}
 
 export async function startStudio(project) {
   const storyboard = await approved(project);

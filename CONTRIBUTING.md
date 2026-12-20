@@ -31,9 +31,11 @@ npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude
 - **Una carpeta por etapa** en `src/` (ver el mapa en [ARCHITECTURE.md](ARCHITECTURE.md#mapa-de-src)). Un módulo nuevo va en la carpeta de la etapa que implementa; lo que usan varias etapas va en `src/core/`.
 - **Cabecera de una línea** al inicio de cada archivo: dónde corre (Node, Navegador, Composición, Python) y qué hace.
 - **Sufijo `.browser.js`** para los scripts que se incrustan en la vista de revisión. Los archivos de `src/composition/runtime/` se copian dentro de cada reel.
-- **Archivos generados con `.generated.`** en el nombre. `src/storyboard/desk-utilities.generated.css` sale de `npm run build:desk`: regenéralo si cambias clases de Tailwind en `board.mjs`, `storyboard.browser.js` o `voice-panel.html`.
+- **Archivos generados con `.generated.`** en el nombre. `src/storyboard/desk.generated.css` sale de `npm run build:desk`: regenéralo si cambias clases de Tailwind en `page.mjs`, `storyboard.browser.js` o `voice-panel.html`.
 - **El contrato de `storyboard.json`** está en `schemas/storyboard.schema.json`. Si lo cambias, actualiza [docs/storyboard.md](docs/storyboard.md) y `examples/pulso/storyboard.json`.
 - **Términos del glosario.** Usa en nombres y textos los términos de [GLOSSARY.md](GLOSSARY.md). Si aparece un concepto nuevo, agrégalo.
+- **La CLI no tiene lógica.** Un comando nuevo es una línea en la tabla `commands` de `src/cli.mjs` que llama a una función exportada por el módulo de su etapa.
+- **Una prueba por comportamiento** en el archivo de su etapa (`test/<etapa>.test.mjs`), con un nombre que diga qué garantiza. Los proyectos de prueba se crean con `withProject` de `test/helpers.mjs`.
 - **Decisiones de arquitectura** en [docs/adr/](docs/adr/README.md), con la plantilla.
 - **Sin datos internos.** Nada de cuentas de servicio, buckets, rutas personales ni nombres de personas en el código o las skills: pídelos por variables de entorno.
 
@@ -41,7 +43,7 @@ npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude
 
 ```sh
 npm run reel -- doctor     # Node ≥ .nvmrc, FFmpeg, FFprobe, Chrome, HyperFrames
-npm test                   # pruebas de node --test
+npm test                   # pruebas por etapa en test/*.test.mjs (unos 10 s, sin render)
 ```
 
 Si tocas `src/`, recorre también la demo completa en un proyecto descartable:

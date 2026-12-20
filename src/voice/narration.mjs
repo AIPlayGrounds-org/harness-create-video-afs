@@ -3,7 +3,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rename, rmdir, unlink, writeFile } 
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { digest, exists, file, home, localFile, plan, readJson, saveJson, writeAtomic } from '../core/project.mjs';
+import { digest, exists, file, home, localFile, readStoryboard, readJson, saveJson, writeAtomic } from '../core/project.mjs';
 import { probe, run } from '../core/process.mjs';
 import { requestSpeech } from './voicestudio.mjs';
 
@@ -91,7 +91,7 @@ function narratedScene(storyboard, sceneId) {
 }
 
 export async function importVoice(project, sceneId, wav, srt, expectedNarration) {
-  const storyboard = await plan(project);
+  const storyboard = await readStoryboard(project);
   const scene = narratedScene(storyboard, sceneId);
   if (expectedNarration !== undefined && scene.narration !== expectedNarration) {
     throw new Error('El guion cambió durante la síntesis. Vuelve a generar la locución.');
@@ -120,7 +120,7 @@ export async function synthesizeVoiceStudio(narration, profile = 'default') {
 }
 
 export async function voiceStudio(project, sceneId, profile = 'default') {
-  const { narration } = narratedScene(await plan(project), sceneId);
+  const { narration } = narratedScene(await readStoryboard(project), sceneId);
   const bytes = await synthesizeVoiceStudio(narration, profile);
   const temp = await mkdtemp(join(tmpdir(), 'reel-voicestudio-'));
   const wav = join(temp, 'speech.wav');
