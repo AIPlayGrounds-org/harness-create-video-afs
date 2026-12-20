@@ -53,7 +53,7 @@ export async function localFile(project, value) {
   return actual;
 }
 
-export async function plan(project) {
+export async function readStoryboard(project) {
   const result = await readJson(file(project, 'storyboard.json'));
   if (!validate(result)) {
     throw new Error(validate.errors.map(e => (e.instancePath || '/') + ' ' + e.message).join('\n'));
@@ -80,7 +80,7 @@ export async function plan(project) {
 }
 
 export async function approved(project) {
-  const storyboard = await plan(project);
+  const storyboard = await readStoryboard(project);
   const approval = file(project, 'approval.json');
   if (!(await exists(approval)) || (await readJson(approval)).revision !== digest(storyboard)) {
     throw new Error('Revisa storyboard.html y aprueba la revisión actual antes de producir.');

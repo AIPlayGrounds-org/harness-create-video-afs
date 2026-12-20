@@ -5,7 +5,7 @@ import { closeSync, openSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { file, readJson } from '../core/project.mjs';
-import { writeBoard } from '../storyboard/board.mjs';
+import { writeStoryboard } from '../storyboard/page.mjs';
 
 async function running(project, id) {
   try {
@@ -19,7 +19,7 @@ async function running(project, id) {
 export async function startReview(project, port = '0') {
   const existing = await running(project);
   if (existing) {
-    await writeBoard(project);
+    await writeStoryboard(project);
     return existing;
   }
   const id = randomUUID();

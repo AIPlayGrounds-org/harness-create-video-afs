@@ -8,8 +8,8 @@
   },
   "scripts": {
     "reel": "node src/cli.mjs",
-    "test": "node --test",
-    "build:desk": "tailwindcss -i ./src/storyboard/desk-tailwind.css -o ./src/storyboard/desk-utilities.generated.css --content \"./src/{storyboard/board.mjs,storyboard/storyboard.browser.js,review/voice-panel.html}\" --minify"
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "build:desk": "tailwindcss -i ./src/storyboard/desk.tailwind.css -o ./src/storyboard/desk.generated.css --content \"./src/{storyboard/page.mjs,storyboard/storyboard.browser.js,review/voice-panel.html}\" --minify"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.0.13",

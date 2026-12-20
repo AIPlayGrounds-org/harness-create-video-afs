@@ -1,4 +1,4 @@
-// Node · Etapa 4 (Verificación): revisa geometría, zona segura, tiempos y recursos con Chrome; escribe qa.json.
+// Node · Etapa 4 (Verificación y exportación): revisa geometría, zona segura, tiempos y recursos con Chrome; escribe qa.json.
 import { access, glob, readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';

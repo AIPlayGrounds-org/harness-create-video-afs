@@ -1,10 +1,10 @@
 // Node · API del panel de locución: muestras, perfiles y tomas de VoiceStudio por escena.
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile, unlink } from 'node:fs/promises';
-import { digest, file, plan, saveJson, writeAtomic } from '../core/project.mjs';
+import { digest, file, readStoryboard, saveJson, writeAtomic } from '../core/project.mjs';
 import { availableVoiceStudio, createVoiceProfile, startVoiceStudio, voiceProfiles } from '../voice/voicestudio.mjs';
 import { importVoice, synthesizeVoiceStudio, voiceDuration } from '../voice/narration.mjs';
-import { writeBoard } from '../storyboard/board.mjs';
+import { writeStoryboard } from '../storyboard/page.mjs';
 
 export function reviewVoice(project) {
   const takes = new Map();
@@ -21,7 +21,7 @@ export function reviewVoice(project) {
       const take = takes.get(input.id);
       if (!take) throw new Error('Esa toma ya no está disponible. Genera otra.');
       await importVoice(project, take.scene, file(project, take.path), undefined, take.narration);
-      return { storyboard: await writeBoard(project) };
+      return { storyboard: await writeStoryboard(project) };
     }
     if (busy) throw new Error('Hay una operación de voz en curso. Espera a que termine.');
     busy = true;
@@ -30,7 +30,7 @@ export function reviewVoice(project) {
       if (action === 'apply-profile') {
         const chosen = takes.get(input.id);
         if (!chosen) throw new Error('Genera y escucha una toma antes de usar el perfil en todo el reel.');
-        const storyboard = await plan(project);
+        const storyboard = await readStoryboard(project);
         const revision = digest(storyboard);
         const selected = storyboard.scenes.find(scene => scene.id === chosen.scene);
         if (selected?.narration !== chosen.narration) throw new Error('El guion de la toma cambió. Genera otra.');
@@ -43,12 +43,12 @@ export function reviewVoice(project) {
           await voiceDuration(file(project, path), scene);
           scene.voice = { mode: 'wav', path, transcript: scene.narration };
         }
-        if (digest(await plan(project)) !== revision) throw new Error('El storyboard cambió. Revisa la versión actual antes de aplicar la voz.');
+        if (digest(await readStoryboard(project)) !== revision) throw new Error('El storyboard cambió. Revisa la versión actual antes de aplicar la voz.');
         await saveJson(file(project, 'storyboard.json'), storyboard);
-        return { storyboard: await writeBoard(project) };
+        return { storyboard: await writeStoryboard(project) };
       }
       if (action !== 'generate') throw new Error('Acción de voz desconocida.');
-      const storyboard = await plan(project);
+      const storyboard = await readStoryboard(project);
       const scene = storyboard.scenes.find(item => item.id === input.scene);
       if (!scene?.narration.trim()) throw new Error('Elige una escena que tenga texto de narración.');
       if (typeof input.profile !== 'string' || input.profile.length > 200 || !input.profile.trim()) {
