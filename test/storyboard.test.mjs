@@ -1,3 +1,4 @@
+// Etapas 1 y 2 (src/storyboard): la página de revisión y la aprobación atada a una revisión concreta (ADR-0004).
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -7,6 +8,7 @@ import { test } from 'node:test';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { digest } from '../src/core/project.mjs';
+import { withProject, readStoryboardFile } from './helpers.mjs';
 
 const exec = promisify(execFile);
 const cli = fileURLToPath(new URL('../src/cli.mjs', import.meta.url));
@@ -31,4 +33,13 @@ test('la aprobación corresponde al storyboard que ya se generó', async () => {
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
+});
+
+test('init deja una página de revisión con cada escena del storyboard', async () => {
+  await withProject(async ({ project, revision }) => {
+    const html = await readFile(join(project, 'storyboard.html'), 'utf8');
+    const plan = await readStoryboardFile(project);
+    assert.match(revision, /^[a-f0-9]{64}$/);
+    for (const scene of plan.scenes) assert.ok(html.includes(scene.headline), scene.id);
+  });
 });
